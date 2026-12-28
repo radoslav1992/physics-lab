@@ -1,0 +1,11 @@
+---
+// A contact sheet of the experiments: tight black frames with the name printed underneath. On the experiments page the
+// text under a name says what the experiment does; on the home page it links the matching lesson.
+import AdSlot from './AdSlot.astro';
+import {adsEnabled} from '../lib/ads.mjs';
+import {frame} from '../lib/frames.mjs';
+import {guideFor} from '../lib/guides.mjs';
+// adAfter: place one 300×250 across the full width after that many frames (hubs only).
+const {tools,lessons=false,adAfter=0,names={}}=Astro.props;
+---
+<ul class="sheet">{tools.map((t,i)=><><li class="shot" data-tool data-topic={t.category} data-text={`${t.title} ${t.description} ${t.category}`.toLowerCase()}><a class="shot-link" href={`/experiments/${t.slug}/`}><svg viewBox="0 0 360 240" aria-hidden="true" focusable="false" set:html={frame(t.slug)}/><span class="shot-name">{names[t.slug]??t.title}</span></a>{lessons?<a class="shot-lesson" href={`/learn/${t.slug}/`}>{guideFor(t.slug).lessonHeading}</a>:<p>{t.description}</p>}</li>{i+1===adAfter&&adsEnabled.rectangle&&<li class="grid-ad" data-grid-ad><AdSlot type="rectangle"/></li>}</>)}</ul>

@@ -1,0 +1,10 @@
+---
+// A stage: the black print of the apparatus and, where there is one, the white plate of graphs or readings beside it.
+// Each part is drawn twice, for wide screens and for phones, and CSS shows one of them.
+import {diagram,plot,stageFor} from '../lib/diagrams.mjs';
+interface Props { slug:string; model:object; label:string }
+const {slug,model,label}=Astro.props;
+const {layout,photo,plot:second}=stageFor(slug),sizes=['wide','phone'] as const;
+const draw={photo:diagram,plot};
+---
+<div class={`stage stage-${layout}`}>{([['photo',photo],['plot',second]] as const).map(([part,frame])=>frame&&<div class={part==='photo'?'print':'plate'}>{sizes.map(size=><svg data-part={part} data-size={size} viewBox={`0 0 ${frame[size].join(' ')}`} role="img" aria-label={part==='photo'?label:`${label}: graphs and readings`} set:html={draw[part](slug,model,size)}/>)}</div>)}</div>

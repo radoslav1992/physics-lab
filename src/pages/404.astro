@@ -1,4 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import {ball} from '../lib/draw.mjs';
+// A ball thrown up and to the right, one exposure every 0.04 s at 345 units per metre, still climbing as it leaves the frame.
+const trail=Array.from({length:40},(_,i)=>i*.04).map(t=>[700+2.1*t*345,560-(4.9*t-.5*9.81*t*t)*345]).filter(([,y],i,all)=>all.slice(0,i+1).every(p=>p[1]>-20)).map(([x,y])=>ball(x,y,12.5)).join('');
 ---
-<Layout title="Page Not Found" noindex ads={false}><div class="empty-state"><div class="eyebrow">A little off course</div><h1>Lost in space?</h1><p>This page doesn’t exist. Let’s get you back to an experiment.</p><a class="primary-link" href="/experiments/">Explore the lab ↗</a></div></Layout>
+<Layout title="Page Not Found" noindex ads={false}><section class="photo missing"><svg class="photo-frame" viewBox="0 0 1366 580" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false" set:html={trail}/><div class="photo-title"><h1>Lost in space?</h1><p>This page doesn’t exist. The experiments are all on one page.</p><a class="button primary" href="/experiments/">See the experiments</a></div></section></Layout>
