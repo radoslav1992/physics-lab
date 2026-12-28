@@ -1,0 +1,44 @@
+/* Paper versions: worksheets, activities and answer keys print black on white with nothing else on the sheet. */
+@media print{
+  @page{margin:10mm}
+  :root{font-size:10pt;line-height:1.35}
+  .site-header,.site-footer,.skip,.breadcrumb,.no-print,.tool-head,.worksheet-controls,.related,.faq,.transport,.controls,noscript{display:none!important}
+  main{padding:0;max-width:none}
+  .desk{display:block;margin:0;padding:0;background:none}
+  .paper{max-width:none;padding:0}
+  .paper h1,.paper-head h2{font-size:17pt}
+  .paper h2{font-size:12pt;margin:9pt 0 3pt}
+  .paper p,.paper li{max-width:none;margin-bottom:3pt}
+  .paper-head{display:flex;gap:18pt;padding-bottom:6pt;margin-bottom:7pt;border-bottom-width:1pt}
+  .paper-head p{margin-top:3pt}
+  .name-lines{margin:0;flex-basis:165pt;gap:3pt}
+  .name-lines span{font-size:9pt;padding-top:4pt}
+  .record-wrap{overflow:visible}
+  .record-table{font-size:9pt}
+  .record-table th,.record-table td{padding:2pt 5pt;min-width:0!important;background:none!important}
+  .record-table thead th{font-size:inherit}
+  .record-table td{height:6mm}
+  .questions li{margin-bottom:5pt;break-inside:avoid}
+  .questions li p{margin-bottom:2pt}
+  .write-lines span{height:4.9mm;border-color:var(--grey)}
+  .key-question,.paper-foot{color:var(--black)}
+  .paper-foot{font-size:8.5pt;margin-top:7pt}
+  /* An activity has to fit one sheet, Letter or A4. */
+  .worksheet{font-size:9pt;line-height:1.28}
+  .worksheet h1{font-size:16pt}
+  .worksheet h2{font-size:11pt;margin:6pt 0 2pt}
+  .worksheet p,.worksheet .steps li{margin-bottom:2pt}
+  .worksheet .questions li{margin-bottom:3pt}
+  .worksheet .record-table{font-size:8.5pt}
+  .worksheet .paper-head{padding-bottom:4pt;margin-bottom:5pt}
+  .worksheet .name-lines{gap:0}
+  .worksheet .name-lines span{font-size:8.5pt;padding-top:3pt}
+  .worksheet .paper-foot{margin-top:4pt}
+  .worksheet-questions{grid-template-columns:1fr 1fr;gap:12pt 24pt}
+  .worksheet-questions li{min-height:30mm}
+  /* Shorter sheets use the rest of the page as room for working. */
+  .worksheet-questions:not(:has(li:nth-child(13))) li{min-height:32mm}
+  .worksheet-questions:not(:has(li:nth-child(9))) li{min-height:50mm}
+  .worksheet-options{font-size:10pt;margin-top:3pt}
+  .worksheet-answers{break-before:page;margin:0;padding:0;border:0}
+}

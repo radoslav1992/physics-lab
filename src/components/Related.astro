@@ -1,0 +1,6 @@
+---
+// Links to the pages that belong with this one. `links` is a list of [address, name].
+interface Props { links:[string,string][]; title?:string }
+const {links,title='Related pages'}=Astro.props;
+---
+<nav class="related no-print" aria-label={title}><h2>{title}</h2><ul>{links.map(([href,label])=><li><a href={href}>{label}</a></li>)}</ul></nav>

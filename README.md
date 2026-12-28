@@ -74,7 +74,9 @@ A lesson and its simulation share a slug (`/learn/wave-explorer/` and `/experime
 
 ## Design and privacy
 
-Warm ivory, navy, teal, and amber carry the shared visual style of Geometry Lab. SVG diagrams are generated from the physical state. Native fields, keyboard-operable controls, visible focus, responsive layouts, and reduced-motion styles are included. Practice scores stay in local browser storage. Google Fonts supplies DM Sans and Manrope; system fonts are fallbacks. Google Analytics (G-2ZHXFW2460) measures site usage through the shared page layout. `/privacy/` explains analytics and local storage in plain language, and says there are no ads.
+The site looks like a stroboscopic photograph: one object lit by equally spaced flashes on black, with a boxwood ruler for scale, so the spacing of the images shows the speed. Colors have fixed jobs: black is the photograph, white is the page and the measurements, yellow is a scale or the selected thing, red is the second series in a drawing or an error. `src/lib/draw.mjs` is the shared drawing kit, `src/lib/diagrams.mjs` draws the stage of each experiment from the physical state (`diagram` is the black photograph, `plot` the white plate beside it, each in a wide and a phone size), `src/lib/frames.mjs` draws the contact sheet, and `src/lib/bounce.mjs` computes the home page photograph. Styles are in `src/styles/`: `site.css` (tokens, shared parts, home), `bench.css` (the simulation workbench), `sheets.css` (practice, worksheets, teacher and reference pages) and `print.css`.
+
+Native fields, keyboard-operable controls, visible focus, responsive layouts, and reduced-motion styles are included. Practice scores stay in local browser storage. The typeface is Archivo (SIL Open Font License, `public/fonts/OFL.txt`), subset and served from `public/fonts/`; no font service is used. Google Analytics (G-2ZHXFW2460) measures site usage through the shared page layout. `/privacy/` explains analytics and local storage in plain language, and says there are no ads.
 
 ## Teachers
 

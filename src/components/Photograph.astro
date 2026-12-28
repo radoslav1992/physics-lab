@@ -1,0 +1,33 @@
+---
+// The home page strobe photograph and its three controls. Server-rendered, so it is there without JavaScript;
+// the exposures flash on in order once (CSS only) and stay put when reduced motion is asked for.
+import {photograph,frames,hero,bounceFacts,BOUNCE} from '../lib/bounce.mjs';
+const settings={angle:hero.angle.value,speed:hero.speed.value,flash:hero.flash.value},facts=bounceFacts(settings),show=(f,value)=>`${value}${f.unit==='°'?'':' '}${f.unit}`;
+const label='Strobe photograph worked out from the equations of motion: a ball thrown from the left bounces across a black frame, each bounce lower than the last, above a wooden stick marked in centimetres.';
+---
+<strobe-photo>
+ <section class="photo">
+  {(['wide','phone'] as const).map(size=><svg class="photo-frame" data-size={size} viewBox={`0 0 ${frames[size].width} ${frames[size].height}`} preserveAspectRatio="xMinYMax slice" role="img" aria-label={label} set:html={photograph(settings,size)}/>)}
+  <div class="photo-title"><slot/></div>
+ </section>
+ <div class="photo-controls">
+  {Object.entries(hero).map(([key,f])=><div class="field-row"><label for={`photo-${key}`}>{f.label}</label><output class="entry" for={`photo-${key}`} data-value={key}>{show(f,f.value)}</output><input id={`photo-${key}`} data-set={key} type="range" min={f.min} max={f.max} step={f.step} value={f.value}/></div>)}
+  <button type="button" class="button" data-again>Flash again</button>
+ </div>
+ <p class="photo-note"><span>One ball, one picture every flash. Where the images spread out, the ball is moving faster:</span> <strong data-fact="slowest">{facts.slowest.toFixed(1)} m/s</strong> at the top of an arc, <strong data-fact="fastest">{facts.fastest.toFixed(1)} m/s</strong> when it first hits the floor. Each bounce keeps {Math.round(BOUNCE*100)}% of the upward speed. <a href="/experiments/projectile-motion/">Open the full projectile motion simulator</a></p>
+</strobe-photo>
+<script>
+import {photograph,bounceFacts,hero} from '../lib/bounce.mjs';
+class StrobePhoto extends HTMLElement {
+ connectedCallback(){
+  const inputs=Array.from(this.querySelectorAll<HTMLInputElement>('[data-set]')),frames=Array.from(this.querySelectorAll<SVGElement>('.photo-frame'));
+  const read=()=>Object.fromEntries(inputs.map(i=>[i.dataset.set,Number(i.value)])) as any;
+  const draw=(still:boolean)=>{const now=read();frames.forEach(svg=>svg.innerHTML=photograph(now,svg.dataset.size,still));const facts:any=bounceFacts(now);this.querySelectorAll<HTMLElement>('[data-fact]').forEach(el=>el.textContent=facts[el.dataset.fact!].toFixed(1)+' m/s');inputs.forEach(i=>{const f=(hero as any)[i.dataset.set!];this.querySelector(`[data-value=${i.dataset.set}]`)!.textContent=`${Number(i.value)}${f.unit==='°'?'':' '}${f.unit}`;});};
+  inputs.forEach(i=>i.oninput=()=>draw(true));
+  (this.querySelector('[data-again]') as HTMLButtonElement).onclick=()=>draw(false);
+  // Browsers restore slider positions on reload; redraw if they no longer match the page.
+  if(inputs.some(i=>i.value!==i.defaultValue))draw(true);
+ }
+}
+customElements.define('strobe-photo',StrobePhoto);
+</script>
